@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دكان المضخات - Haidar AlSaleh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(145deg, #ffffff, #f8f9ff);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #ff7e5e, #ff6b3d);
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .logo span {
+            background: #ffdd59;
+            color: #ff6b3d;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ffdd59;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #ff6b3d, #ff3d00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #ff7e5e, #ff6b3d);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .image-section {
+            flex: 1;
+        }
+
+        .image-section img {
+            max-width: 100%;
+            border-radius: 35px;
+        }
+
+        .store-info {
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            padding: 1.5rem;
+            background: #fff5f0;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .info-card {
+            background: white;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card a {
+            color: #ff6b3d;
+            text-decoration: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-text {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-text.show {
+            display: flex;
+        }
+
+        .card-container {
+            position: relative;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .card-image {
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        .text-card {
+            background: white;
+            border-radius: 30px;
+            padding: 2rem;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            font-size: 35px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .close-modal-dark {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #ff6b3d;
+        }
+
+        .card-header {
+            text-align: center;
+            border-bottom: 3px solid #ff6b3d;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h2 {
+            color: #ff6b3d;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+
+        .card-row:hover {
+            background: #fff0eb;
+        }
+
+        .card-label {
+            font-weight: bold;
+            min-width: 80px;
+        }
+
+        .card-value {
+            color: #555;
+        }
+
+        .card-value a {
+            color: #ff6b3d;
+            text-decoration: none;
+        }
+
+        .copy-hint {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background: #e3f2fd;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            background: #ff6b3d;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .download-btn.secondary {
+            background: #2196f3;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #27ae60;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            transition: transform 0.3s;
+            z-index: 1001;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .download-instruction {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero {
+                flex-direction: column-reverse;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                دكان<span>⚙️ المضخات</span>
+            </div>
+            <div class="nav-links">
+                <a href="#">الرئيسية</a>
+                <a href="#">المنتجات</a>
+                <a href="#" id="contactBtn">اتصل بنا</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <div class="content">
+                <h1>أفضل المضخات الصناعية 💧</h1>
+                <p>جودة عالية وأداء ممتاز – نقدم لكم أحدث أنواع المضخات.</p>
+                <button class="buy-btn" id="buyNowButton">🚀 اشتر الآن</button>
+            </div>
+            <div class="image-section">
+                <img src="FERMOT.png" alt="مضخة" id="productImage">
+            </div>
+        </div>
+
+        <div class="store-info">
+            <div class="info-card">
+                <span>📞</span>
+                <span><a href="tel:+905444044263">+90 544 404 42 63</a></span>
+            </div>
+            <div class="info-card">
+                <span>📍</span>
+                <span>ديرالزور - ساحة الحرية</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- نافذة الصورة -->
+    <div id="imageModal" class="modal">
+        <div class="card-container">
+            <div class="close-modal" id="closeImageModal">✕</div>
+            <img src="Haidar.jpg" alt="Business Card" class="card-image" id="businessCardImage">
+            <div class="download-buttons">
+                <button class="download-btn" id="showTextInfoBtn">📋 معلومات الكرت (نص قابل للنسخ)</button>
+            </div>
+            <div class="download-instruction">
+                💡 لتحميل الصورة: اضغط زر الفأرة الأيمن على الصورة → اختر "حفظ الصورة باسم"
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة النص -->
+    <div id="textModal" class="modal-text">
+        <div class="text-card">
+            <div class="close-modal-dark" id="closeTextModal">✕</div>
+            <div class="card-header">
+                <h2>🏢 Haidar AlSaleh</h2>
+                <h3>Foreign Trade Specialist | WATER TECHNOLOGIES</h3>
+            </div>
+            <div class="card-body">
+                <div class="card-row" data-copy="Haidar AlSaleh">
+                    <div class="card-label">👤 الاسم:</div>
+                    <div class="card-value">Haidar AlSaleh</div>
+                </div>
+                <div class="card-row" data-copy="FERAT DOMESTIC AND FOREIGN TRADE CO. LTD">
+                    <div class="card-label">🏭 الشركة:</div>
+                    <div class="card-value">FERAT DOMESTIC AND FOREIGN TRADE CO. LTD</div>
+                </div>
+                <div class="card-row" data-copy="+90 551 133 03 88">
+                    <div class="card-label">📱 الجوال:</div>
+                    <div class="card-value"><a href="tel:+905511330388">+90 551 133 03 88</a></div>
+                </div>
+                <div class="card-row" data-copy="+90 414 357 57 05">
+                    <div class="card-label">📞 هاتف:</div>
+                    <div class="card-value"><a href="tel:+904143575705">+90 414 357 57 05</a></div>
+                </div>
+                <div class="card-row" data-copy="+90 414 357 57 08">
+                    <div class="card-label">📠 فاكس:</div>
+                    <div class="card-value">+90 414 357 57 08</div>
+                </div>
+                <div class="card-row" data-copy="+90 544 404 42 63">
+                    <div class="card-label">📟 جوال آخر:</div>
+                    <div class="card-value"><a href="tel:+905444044263">+90 544 404 42 63</a></div>
+                </div>
+                <div class="card-row" data-copy="Org.San.Bol.203.Cad.No:31 · 63300 Eyyubiye/SANLIURFA/TURKEY">
+                    <div class="card-label">📍 العنوان:</div>
+                    <div class="card-value">Org.San.Bol.203.Cad.No:31 · 63300 Eyyubiye/SANLIURFA/TURKEY</div>
+                </div>
+                <div class="card-row" data-copy="https://www.ferat.com.tr">
+                    <div class="card-label">🌐 الموقع:</div>
+                    <div class="card-value"><a href="https://www.ferat.com.tr" target="_blank">www.ferat.com.tr</a></div>
+                </div>
+                <div class="card-row" data-copy="sales@ferat.com.tr">
+                    <div class="card-label">✉️ البريد:</div>
+                    <div class="card-value"><a href="mailto:sales@ferat.com.tr">sales@ferat.com.tr</a></div>
+                </div>
+            </div>
+            <div class="copy-hint">
+                💡 اضغط على أي صف لنسخ النص | اضغط على الإيميل أو رقم الجوال للاتصال
+            </div>
+            <div class="download-buttons">
+                <button class="download-btn secondary" id="copyAllBtn">📋 نسخ جميع المعلومات</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">✅ تم!</div>
+
+    <script>
+        const contactBtn = document.getElementById('contactBtn');
+        const buyBtn = document.getElementById('buyNowButton');
+        const imageModal = document.getElementById('imageModal');
+        const textModal = document.getElementById('textModal');
+        const closeImageModal = document.getElementById('closeImageModal');
+        const closeTextModal = document.getElementById('closeTextModal');
+        const showTextInfoBtn = document.getElementById('showTextInfoBtn');
+        const copyAllBtn = document.getElementById('copyAllBtn');
+        const toast = document.getElementById('toast');
+
+        let toastTimeout;
+
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.classList.add('show');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function copyAllInfo() {
+            const allText = `Haidar AlSaleh
+Foreign Trade Specialist
+FERAT DOMESTIC AND FOREIGN TRADE CO. LTD
+WATER TECHNOLOGIES
++90 551 133 03 88
++90 414 357 57 05
++90 414 357 57 08
++90 544 404 42 63
+Org.San.Bol.203.Cad.No:31 · 63300 Eyyubiye/SANLIURFA/TURKEY
+www.ferat.com.tr
+sales@ferat.com.tr`;
+            
+            navigator.clipboard.writeText(allText).then(() => {
+                showToast('📋 تم نسخ جميع المعلومات!');
+            });
+        }
+
+        document.querySelectorAll('.card-row').forEach(row => {
+            row.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') return;
+                const text = row.getAttribute('data-copy');
+                if (text) {
+                    navigator.clipboard.writeText(text);
+                    showToast(`📋 تم نسخ: ${text.substring(0, 40)}...`);
+                }
+            });
+        });
+
+        buyBtn.addEventListener('click', () => {
+            showToast('✨ تمت الإضافة بنجاح!');
+        });
+
+        contactBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            imageModal.classList.add('show');
+        });
+
+        closeImageModal.addEventListener('click', () => {
+            imageModal.classList.remove('show');
+        });
+
+        closeTextModal.addEventListener('click', () => {
+            textModal.classList.remove('show');
+        });
+
+        imageModal.addEventListener('click', (e) => {
+            if (e.target === imageModal) imageModal.classList.remove('show');
+        });
+
+        textModal.addEventListener('click', (e) => {
+            if (e.target === textModal) textModal.classList.remove('show');
+        });
+
+        showTextInfoBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            imageModal.classList.remove('show');
+            setTimeout(() => {
+                textModal.classList.add('show');
+            }, 200);
+        });
+
+        copyAllBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyAllInfo();
+        });
+
+        const productImg = document.getElementById('productImage');
+        if (productImg) {
+            productImg.onerror = () => {
+                productImg.src = 'https://picsum.photos/id/124/500/450';
+            };
+        }
+
+        const cardImage = document.getElementById('businessCardImage');
+        if (cardImage) {
+            cardImage.onerror = () => {
+                cardImage.src = 'https://via.placeholder.com/600x400/ff6b3d/white?text=Haidar+AlSaleh';
+            };
+        }
+    </script>
+</body>
+</html>
